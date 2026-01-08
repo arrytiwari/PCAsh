@@ -6,11 +6,8 @@ use ark_bn254::Fr;
 use anchor_spl::token::{self, Token, TokenAccount, Mint, Transfer as SplTransfer};
 use anchor_spl::associated_token::AssociatedToken;
 
-#[cfg(any(feature = "devnet", feature = "localnet", feature = "localnet-mint-checked"))]
-declare_id!("ATZj4jZ4FFzkvAcvk27DW9GRkgSbFnHo49fKKPQXU7VS");
-
-#[cfg(not(any(feature = "devnet", feature = "localnet", feature = "localnet-mint-checked")))]
-declare_id!("9fhQBbumKEFuXtMBDw8AaQyAjCorLGJQiS3skWZdQyQD");
+// Your program ID - generated freshly for your deployment
+declare_id!("Bdh3qtyY78NAZq9PVeYATJZqVVrp8mRsFP5bidFnbVr7");
 
 pub mod merkle_tree;
 pub mod utils;
@@ -22,36 +19,15 @@ use merkle_tree::MerkleTree;
 // Constants
 const MERKLE_TREE_HEIGHT: u8 = 26;
 
-#[cfg(any(feature = "localnet", feature = "localnet-mint-checked", test))]
+// No admin restriction - anyone can initialize (first initializer becomes authority)
 pub const ADMIN_PUBKEY: Option<Pubkey> = None;
 
-#[cfg(all(feature = "devnet", not(any(feature = "localnet", feature = "localnet-mint-checked", test))))]
-pub const ADMIN_PUBKEY: Option<Pubkey> = Some(pubkey!("97rSMQUukMDjA7PYErccyx7ZxbHvSDaeXp2ig5BwSrTf"));
-
-#[cfg(not(any(feature = "localnet", feature = "localnet-mint-checked", feature = "devnet", test)))]
-pub const ADMIN_PUBKEY: Option<Pubkey> = Some(pubkey!("AWexibGxNFKTa1b5R5MN4PJr9HWnWRwf8EW9g8cLx3dM"));
-
-#[cfg(any(feature = "localnet", test))]
+// Allow ALL SPL tokens - no whitelist restrictions
 pub const ALLOW_ALL_SPL_TOKENS: bool = true;
 
-#[cfg(not(any(feature = "localnet", test)))]
-pub const ALLOW_ALL_SPL_TOKENS: bool = false;
-
-#[cfg(feature = "devnet")]
-pub const ALLOWED_TOKENS: &[Pubkey] = &[
-    pubkey!("4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"), // USDC
-    pubkey!("EcFc2cMyZxaKBkFK1XooxiyDyCPneLXiMwSJiVY6eTad"), // USDT
-    pubkey!("6zxkY8UygHKBf64LJDXnzcYr9wdvyqScmj7oGPBFw58Z"), // ORE
-    pubkey!("Vu3Lcx3chdCHmy9KCCdd19DdJsLejHAZxm1E1bTgE16") // ZEC
-];
-
-#[cfg(not(feature = "devnet"))]
-pub const ALLOWED_TOKENS: &[Pubkey] = &[
-    pubkey!("EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"), // USDC
-    pubkey!("Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"), // USDT
-    pubkey!("oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp"), // ORE
-    pubkey!("A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS") // ZEC
-];
+// ALLOWED_TOKENS list is not used when ALLOW_ALL_SPL_TOKENS is true, but kept for reference
+#[allow(dead_code)]
+pub const ALLOWED_TOKENS: &[Pubkey] = &[];
 
 #[program]
 pub mod zkcash {

@@ -1,18 +1,18 @@
 [toolchain]
-package_manager = "yarn"
+package_manager = "pnpm"
 
 [features]
 resolution = true
 skip-lint = false
 
 [programs.localnet]
-zkcash = "ATZj4jZ4FFzkvAcvk27DW9GRkgSbFnHo49fKKPQXU7VS"
+zkcash = "Bdh3qtyY78NAZq9PVeYATJZqVVrp8mRsFP5bidFnbVr7"
 
 [programs.devnet]
-zkcash = "ATZj4jZ4FFzkvAcvk27DW9GRkgSbFnHo49fKKPQXU7VS"
+zkcash = "Bdh3qtyY78NAZq9PVeYATJZqVVrp8mRsFP5bidFnbVr7"
 
 [programs.mainnet]
-zkcash = "9fhQBbumKEFuXtMBDw8AaQyAjCorLGJQiS3skWZdQyQD"
+zkcash = "Bdh3qtyY78NAZq9PVeYATJZqVVrp8mRsFP5bidFnbVr7"
 
 [registry]
 url = "https://api.apr.dev"
@@ -22,7 +22,7 @@ cluster = "localnet"
 wallet = "./deploy-keypair.json"
 
 [scripts]
-test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 ${TEST_FILES:-tests/*.ts}"
+test = "pnpm exec ts-mocha -p ./tsconfig.json -t 1000000 ${TEST_FILES:-tests/*.ts}"
 
 [package]
 name = "zkcash"
