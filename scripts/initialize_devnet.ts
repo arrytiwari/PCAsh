@@ -24,8 +24,8 @@ const idl = JSON.parse(readFileSync(idlPath, 'utf-8'));
 
 dotenv.config();
 
-// Program ID for the zkcash program on devnet
-const PROGRAM_ID = new PublicKey('ATZj4jZ4FFzkvAcvk27DW9GRkgSbFnHo49fKKPQXU7VS');
+// Program ID for the zkcash program - YOUR NEW PROGRAM ID
+const PROGRAM_ID = new PublicKey('Bdh3qtyY78NAZq9PVeYATJZqVVrp8mRsFP5bidFnbVr7');
 
 // Configure connection to Solana mainnet-beta
 const connection = new Connection('https://domini-i2gp2o-fast-devnet.helius-rpc.com', 'confirmed');

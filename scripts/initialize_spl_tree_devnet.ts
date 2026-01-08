@@ -16,8 +16,8 @@ export const DEFAULT_ROOT_HISTORY_SIZE = 100; // Default root history size
 
 dotenv.config();
 
-// Program ID for the zkcash program on devnet
-const PROGRAM_ID = new PublicKey('ATZj4jZ4FFzkvAcvk27DW9GRkgSbFnHo49fKKPQXU7VS');
+// Program ID for the zkcash program - YOUR NEW PROGRAM ID
+const PROGRAM_ID = new PublicKey('Bdh3qtyY78NAZq9PVeYATJZqVVrp8mRsFP5bidFnbVr7');
 
 // USDC mint address on devnet
 const USDC_MINT = new PublicKey('4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU');
@@ -148,4 +148,3 @@ async function initializeSplTree() {
 
 // Run the initialize function
 initializeSplTree();
-
